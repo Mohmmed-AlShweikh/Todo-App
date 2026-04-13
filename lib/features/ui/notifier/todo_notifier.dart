@@ -123,9 +123,11 @@ void deleteTodo(int id) {
   List<Todo> _applySearch(List<Todo> todos, String query) {
     if (query.isEmpty) return todos;
 
-    return todos
-        .where((todo) => todo.title.toLowerCase().contains(query.toLowerCase()))
-        .toList();
+   final lowerQuery = query.toLowerCase();
+
+return todos.where((todo) {
+  return todo.title.toLowerCase().contains(lowerQuery);
+}).toList();
   }
 
   // 🔥 Pagination (تحميل المزيد)
@@ -150,6 +152,7 @@ void deleteTodo(int id) {
               .toList();
 
           return s.copyWith(
+            allTodos: [...s.allTodos, ...newTodos],
             todos: [...s.todos, ...newTodos],
             page: nextPage,
             isLoadingMore: false,
